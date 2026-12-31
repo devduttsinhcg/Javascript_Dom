@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label for="name">Enter your name:</label>
+    <input type="text" name="" id="name">
+    <br><br>
+    <label for="age">Enter your age:</label>
+    <input type="number" name="" id="age">
+    <br><br>
+    <label for="address">Enter your address:</label>
+    <input type="text" name="" id="address">
+    <br><br>
+    <button id="save">Save</button>
+    <hr><hr>
+    <label for="address">Enter the key you want to remove:</label>
+    <input type="number" name="" id="address" placeholder="Enter only 1,2 or 3">
+    <button id="del">Delete</button>
+
+    <script>
+        let name = document.getElementById("name")
+        let age = document.getElementById("age")
+        let address = document.getElementById("adress")
+        let save = document.getElementById("save")
+        let del = document.getElementById("del")
+        localStorage.setItem("keys",JSON.stringify([]))
+
+        save.addEventListener('click',()=>{
+            let out = JSON.parse(localStorage.getItem("keys"))
+            out.push(name.value,age.value)
+            console.log(out)
+        })
+    </script>
+</body>
+</html>

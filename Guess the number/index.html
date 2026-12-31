@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number</title>
+    <script src="game.js" defer></script>
+    <style>
+        
+        body{
+            background-color: black;
+        }
+        #box {
+            position: relative;
+            isolation: isolate;
+            width: 500px;
+            height: 400px;
+            margin: 0 auto;
+            margin-top: 150px;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            background: linear-gradient(30deg, rgba(131, 58, 180, 1) 0%, rgba(253, 29, 29, 1) 50%, rgba(252, 176, 69, 1) 100%);
+            animation: appear 600ms ease-out both;
+        }
+
+        
+        #number {
+            border: 1px solid transparent;
+            height: 100px;
+            font-size: 70px;
+            width: 200px;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        #submit {
+            border: 1px solid transparent;
+            height: 50px;
+            width: 120px;
+            font-size: 20px;
+            color: white;
+            background-color: black;
+            border-radius: 20px;
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+         #reset{
+            border: 1px solid transparent;
+            height: 50px;
+            width: 120px;
+            font-size: 20px;
+            color: white;
+            background-color: black;
+            border-radius: 20px;
+            transition: transform 160ms ease, box-shadow 160ms ease;
+        }
+
+        #submit:hover, #reset:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        #submit:active, #reset:active {
+            transform: scale(0.97);
+        }
+
+        #number:focus {
+            outline: 3px solid rgba(255, 255, 255, 0.75);
+        }
+
+        #result {
+            font-family: sans-serif;
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .show-result {
+            animation: result-pop 350ms ease-out;
+        }
+
+        .bump {
+            animation: count-bump 300ms ease-out;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(18px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes result-pop {
+            0% { opacity: 0; transform: scale(0.92); }
+            70% { transform: scale(1.04); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes count-bump {
+            50% { transform: scale(1.2); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        #count{
+            border:2px solid white;
+            width: 50px;
+            height:50px;
+            position: relative;
+            top:-455px;
+            right:-370px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="box">
+        <h2 style="color: white;font-weight: 700;font-family: sans-serif;">Guess the number if you can</h2>
+        <br>
+        <input type="number" id="number" placeholder="....">
+        <br><br><br>
+        <button id="submit">Submit</button>
+        <button id="reset">Reset</button>
+        <br><br>
+        <h1 id="result"></h1>
+    </div>
+    <div id="count">
+
+    </div>
+</body>
+
+</html>
+

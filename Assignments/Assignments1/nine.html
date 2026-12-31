@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #tasklist{
+            display: flex;
+            flex-direction: column;
+            row-gap:10px;
+        }
+    </style>
+</head>
+
+<body>
+    <label for=""> Write tasks : </label>
+    <input type="text" id="input">
+    <button id="add">Addd tht task</button>
+    <div id="tasklist"></div>
+
+    <script>
+
+let a = document.getElementById("input")
+let b = document.getElementById("tasklist")
+let c = document.getElementById("add")
+
+c.addEventListener("click", function () {
+
+    let previous = JSON.parse(localStorage.getItem("ToDo")) || []
+
+    let d = document.createElement("li")
+    let e = document.createElement("button")
+    let f = document.createElement("button")
+
+    d.innerHTML = a.value;
+    // d.style.display = "inline-flex"
+
+    e.innerHTML = "Delete"
+    f.innerHTML = "Pending"
+
+    d.append(f,e)
+
+    previous.push(a.value)
+    localStorage.setItem("ToDo", JSON.stringify(previous))
+
+    a.value = ""
+
+    b.append(d)
+
+    e.addEventListener("click",function(){
+            const deleting = previous.filter((text) => {
+                if(text !== "e."){
+
+            }})
+
+        })
+
+        d.remove();
+        e.remove();
+        f.remove();
+    })
+
+    f.addEventListener("click",function(){
+        f.innerHTML = "Completed"
+    })
+
+function DisplayData(){
+    let prevStorage = JSON.parse(localStorage.getItem("todo")) || []
+    for(let i = 0; i<prevStorage.length; i++){
+        let li = document.createElement("li");
+        li.innerHTML = `<p>${prevStorage[i]}<p>`
+
+        let button = document.createElement("button")
+        button.innerHTML = "Remove"
+        li.appendChild(button)
+        list.append(li)    
+    }
+}
+      
+    </script>
+
+</body>
+</html>
+

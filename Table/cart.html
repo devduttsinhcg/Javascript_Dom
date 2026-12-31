@@ -1,0 +1,110 @@
+<!-- // let table = document.createElement("table")
+// table.border ="1"
+
+// let tr = document.createElement("tr")
+// let th = document.createElement("th")
+// th.textContent = "subject"
+
+// let th1 = document.createElement("th")
+// th1.textContent = "code"
+
+// let tr2 = document.createElement("tr")
+// let td1 = document.createElement("td")
+// let td2 = document.createElement("td")
+// td1.textContent = "Python"
+// td2.textContent = "print(Hello, World!)"
+
+// tr2.append(td1,td2)
+
+// tr.append(th,th1)
+// table.append(tr,tr2)
+// console.log(table)
+// document.body.append(table)
+
+
+
+// // 1. Create the table element
+// const table = document.createElement("table");
+// table.border = "1";
+
+// const rows = 3;
+// const cols = 4;
+
+// // 2. Outer loop for rows
+// for (let i = 1; i <= rows; i++) {
+//   const tr = document.createElement("tr");
+
+//   // 3. Inner loop for columns
+//   for (let j = 1; j <= cols; j++) {
+//     const td = document.createElement("td");
+//     td.textContent = `R${i} C${j}`;
+//     tr.appendChild(td);
+//   }
+
+//   table.appendChild(tr);
+// }
+
+// // 4. Append directly to document.body (no HTML needed)
+// document.body.appendChild(table);
+
+
+
+// const input = document.getElementById("nameInput");
+// const button = document.getElementById("saveBtn");
+// const greeting = document.getElementById("greeting");
+
+// // 1. Check if a name is already saved when the page loads
+// const savedName = localStorage.getItem("userName");
+// if (savedName) {
+// greeting.textContent = `Welcome back, ${savedName}!`;
+// }
+
+// // 2. Save new name on button click
+// button.addEventListener("click", () => {
+// const name = input.value;
+// localStorage.setItem("userName", name);
+// greeting.textContent = `Welcome back, ${name}!`;
+// }); -->
+
+
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Your Cart</h2>
+  <ul id="cartList"></ul>
+  <p id="totalPrice"></p>
+  <button onclick="clearCart()">Clear Cart</button>
+  <br /><br />
+  <a href="table.html">Back to Products</a>
+
+  <script>
+    const cartList = document.getElementById("cartList");
+    const totalPriceEl = document.getElementById("totalPrice");
+
+    // 1. Read the cart array from localStorage
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // 2. Display items in the DOM
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartList.innerHTML = "<li>Your cart is empty.</li>";
+    } else {
+      cart.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = `${item.name} - ₹${item.price}`;
+        cartList.appendChild(li);
+
+        total += item.price;
+      });
+      totalPriceEl.textContent = `Total: ₹${total}`;
+    }
+
+    // 3. Optional: Clear cart
+    function clearCart() {
+      localStorage.removeItem("cart");
+      location.reload(); // Refresh page to update UI
+    }
+  </script>
+</body>
+</html>

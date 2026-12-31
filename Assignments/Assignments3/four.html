@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="inp">
+    <button id="btn"></button>
+    <h2 id="Show"></h2>
+
+    <script>
+
+        let inp = document.getElementById("inp")
+        let btn = document.getElementById("btn")
+        let show = document.getElementById("Show")
+
+        
+        let getCity = function(){
+            return localStorage.getItem("CITY") || "Not found"
+        }
+        function saveCity(city){
+            localStorage.setItem("CITY",city)
+        }
+    </script>
+</body>
+</html>

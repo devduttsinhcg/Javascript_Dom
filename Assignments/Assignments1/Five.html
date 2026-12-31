@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #hover {
+            border: 2px solid black;
+            height: 300px;
+            width: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            font-family: sans-serif;
+            border-radius: 30px;
+            /* box-shadow: 1px 1px 50px black; */
+        }
+
+        #my-element {
+            border: 2px solid black;
+            height: 300px;
+            width: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 50px;
+            font-family: sans-serif;
+            border-radius: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="btn">CLick me</button>
+    <input type="text" id="KEY">
+    <script>
+        let inp = document.getElementById("KEY")
+
+        inp.addEventListener("keydown", hello)
+
+        function hello(press) {
+            if (press.key == " ") {
+                let a = Math.floor(Math.random() * 250);
+                let b = Math.floor(Math.random() * 250);
+                let c = Math.floor(Math.random() * 250);
+                document.body.style.background = `linear-gradient(90deg, rgb(${a},${b},${c}), rgb(${a},${b},${c}))`
+            }
+
+        }
+    </script>
+</body>
+
+</html>

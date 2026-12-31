@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="number"></h1>
+    <button id="plus">+</button>
+    <button id="minus">-</button>
+    <button id="reset">Reset</button>
+
+    <script>
+        let plus = document.getElementById("plus")
+        let minus = document.getElementById("minus")
+        let reset = document.getElementById("reset")
+        let text = document.getElementById("number")
+        let a = JSON.parse(localStorage.getItem("value"))||0
+
+        plus.addEventListener("click",()=>{
+            a += 10
+            text.innerHTML = `${a}`
+            localStorage.setItem("value", text.innerHTML)
+        })
+
+        minus.addEventListener("click",()=>{
+            a -= 10
+            text.innerHTML = `${a}`
+            localStorage.setItem("value", text.innerHTML)
+        })
+
+        reset.addEventListener("click",()=>{
+            a = 0
+            text.innerHTML = a
+            localStorage.setItem("value", text.innerHTML)
+        })
+
+        let value = localStorage.getItem("value")
+        text.innerHTML = value
+
+
+    </script>
+</body>
+</html>

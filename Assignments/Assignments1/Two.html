@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .change{
+            color:red;
+            font-size: 100px;
+            background-color: aquamarine;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="hello">I am goind to change</h1>
+    <button id="change">Click me</button>
+
+    <script>
+        let a = document.getElementById("hello")
+        let b = document.getElementById("change")
+        b.addEventListener("click", function(){
+            a.innerHTML="I am Changed"
+            a.classList.add("change")
+        })
+    </script>
+
+</body>
+</html>

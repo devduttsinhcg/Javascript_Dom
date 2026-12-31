@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .ry {
+            border: 2px solid transparent;
+            width: 350px;
+            padding: 30px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            background-color: rgb(61, 19, 103);
+            font-style: italic;
+            align-items: center;
+            color: white;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            word-spacing: 4px;
+            border-radius: 35px;
+        }
+
+        .body {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+        hr{ 
+            border:1px solid transparent;
+            width:inherit;
+            height:12px;
+            background: linear-gradient(to right, transparent, #E0C897, transparent);
+        }
+    </style>
+</head>
+
+<body class="body">
+    <form action="" id="form">
+        <label for="">Enter your name:</label>
+        <input type="text" id="name">
+        <br>
+        <br>
+        <label for="">Enter your age:</label>
+        <input type="number" id="age">
+        <br>
+        <br>
+        <label for="">Enter your college's name:</label>
+        <input type="text" id="college">
+        <br>
+        <br>
+        <label for="">Enter your id:</label>
+        <input type="number" id="idss">
+        <br>
+        <br>
+        <label for="">Choose your stream:</label>
+        <select id="select">
+            <option value="Medical">Medical</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Buisness">Buisness</option>
+        </select>
+        <br>
+        <br>
+        <input type="submit" id="btn">
+    </form>
+    <script>
+        let form = document.getElementById("form")
+        let name = document.getElementById("name")
+        let age = document.getElementById("age")
+        let college = document.getElementById("college")
+        let idss = document.getElementById("idss")
+        let btn = document.getElementById("btn")
+        let select = document.getElementById("select")
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            form.style.display = "none"
+            for (let i = 0; i <= 5; i++) {
+
+            }
+        })
+        let cont = document.createElement("div")
+        let output1 = document.createElement("h1")
+        let hrr = document.createElement("hr")
+        let output2 = document.createElement("h1")
+        let output3 = document.createElement("h3")
+        let output4 = document.createElement("h3")
+        let output5 = document.createElement("h3")
+        let output6 = document.createElement("img")
+
+        output1.textContent = `BOND...`
+        output2.textContent = `JAMES BOND`
+        output3.textContent = `--------SPECTRE--------`
+        output4.textContent = `ROBERT PATTINSON IS NEW BOND`
+        output6.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq_6Jif7yUxJ2i7X8lnslnn3cGx2QhRr4wYuuSSnenDKVTtzbwva59eWFO&s=10"
+        cont.append(output6, output1,hrr, output2, output3, output4, output5)
+        cont.classList.add("ry")
+        document.body.append(cont)
+        output6.style.width = "200px"
+        output6.style.height = "200px"
+        output6.style.borderRadius = "50%"
+    </script>
+</body>
+
+</html>

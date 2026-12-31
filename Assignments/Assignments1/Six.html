@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="counterapp.js" defer></script>
+    <style>
+        .counter {
+            width: fit-content;
+            height: 320px;
+            padding: 50px;
+            margin: 0 auto;
+            border-radius: 30px;
+            margin-top: 180px;
+            background-image: linear-gradient(to top, #37ecba 0%, #04344e 100%);
+        }
+
+        .counter #plus {
+            border: 1px solid transparent;
+            background-color: black;
+            color: white;
+            font-size: 50px;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100px;
+        }
+
+        .counter #minus {
+            border: 1px solid transparent;
+            background-color: black;
+            color: white;
+            font-size: 50px;
+            padding: 20px;
+            border-radius: 10px;
+            width: 100px;
+        }
+
+        .counter #reset {
+            border: 1px solid transparent;
+            background-color: black;
+            color: white;
+            font-size: 50px;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+        }
+
+        #div {
+            border: 10px solid black;
+            font-size: 100px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+            width: 200px;
+            border-radius: 50%;
+            margin-left: 30%;
+        }
+
+        .operators {
+            display: flex;
+            gap: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="counter">
+        <div class="operators">
+            <button id="plus">+</button>
+            <button id="minus">-</button>
+            <button id="reset">Reset</button>
+        </div>
+        <br><br>
+        <div id="div">
+            <h2 id="number"></h2>
+        </div>
+    </div>
+    <script>
+        let plus = document.getElementById("plus")
+        let minus = document.getElementById("minus")
+        let reset = document.getElementById("reset")
+        let number = document.getElementById("number")
+        let hello = document.getElementById("div")
+        let a = localStorage.getItem("Value") || 0
+        
+
+
+        plus.addEventListener("click", function () {
+            a++;
+            number.innerHTML = `${a}`
+            let e = Math.floor(Math.random() * 250);
+            let b = Math.floor(Math.random() * 250);
+            let c = Math.floor(Math.random() * 250);
+            localStorage.setItem("Value", number.innerHTML)
+            hello.style.background = `linear-gradient(10deg, rgb(${e},${b},${c}), rgb(${e},${b},${c}))`
+            localStorage.setItem("color", hello.style.background)
+        });
+
+        minus.addEventListener("click", function () {
+            a--;
+            number.innerHTML = `${a}`
+            if (a < 0) {
+                a = "0"
+                number.innerHTML = `${a}`
+            }
+            let e = Math.floor(Math.random() * 250);
+            let b = Math.floor(Math.random() * 250);
+            let c = Math.floor(Math.random() * 250);
+            localStorage.setItem("Value", number.innerHTML)
+            hello.style.background = `linear-gradient(90deg, rgb(${e},${b},${c}), rgb(${e},${b},${c}))`
+            localStorage.setItem("color", hello.style.background)
+        });
+
+        reset.addEventListener("click", function () {
+            a = 0;
+            number.innerHTML = `${a}`
+            localStorage.setItem("Value", number.innerHTML)
+            localStorage.setItem("color", hello.style.background)
+        });
+
+        plus.addEventListener("mouseover", function () {
+            plus.style.backgroundColor = "green"
+        })
+
+        plus.addEventListener("mouseout", function () {
+            plus.style.backgroundColor = "black"
+        })
+
+        minus.addEventListener("mouseover", function () {
+            minus.style.backgroundColor = "red"
+        })
+
+        minus.addEventListener("mouseout", function () {
+            minus.style.backgroundColor = "black"
+        })
+
+        reset.addEventListener("mouseover", function () {
+            reset.style.backgroundColor = "grey"
+            reset.style.color = "black"
+        })
+
+        reset.addEventListener("mouseout", function () {
+            reset.style.backgroundColor = "black"
+            reset.style.color = "white"
+        })
+        
+        let value = localStorage.getItem("Value")
+        number.innerHTML = value
+
+        let color = localStorage.getItem("color")
+        hello.style.background = color
+    </script>
+</body>
+
+</html>

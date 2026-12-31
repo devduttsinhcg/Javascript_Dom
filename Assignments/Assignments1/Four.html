@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+<body>
+    <form id="form">
+        <label for="name">Name : </label>
+        <input type="text" id="name">
+        <button id="submit">submit</button>
+        <br>
+        <h2 id="caption"></h2>
+    </form>
+
+    <script>
+        let a = document.getElementById("form")
+        let b = document.getElementById("name")
+        let c = document.getElementById("caption")
+        
+        a.addEventListener("submit", function(e){
+            e.preventDefault();
+            c.innerHTML = "Thank-You"
+            b.value = ""
+        })
+    </script>
+</body>
+</html>

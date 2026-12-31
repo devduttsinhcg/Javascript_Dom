@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="tic.js" defer></script>
+    <style>
+        body {
+            background-color: black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px
+        }
+
+        #box {
+            border: 2px solid yellow;
+            width: 600px;
+            height: 600px;
+            padding: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            border-radius: 40px;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mini {
+            box-sizing: border-box;
+            border: 1px solid grey;
+            width: 193px;
+            height: 193px;
+            font-size: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            background-color: white;
+            font-family: sans-serif;
+            color: red;
+            border-radius: 10px;
+            text-shadow: 1px 1px 100px #08ff5a;
+            background-color: transparent;
+        }
+
+        h1 {
+            color: white;
+            margin: 0 auto;
+            font-size: 50px;
+        }
+
+        label {
+            color: yellow;
+            margin: 0 auto;
+            font-size: 30px;
+        }
+        input{
+            font-size: 30px;
+            width:100px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="heading">Time to play the Tic-Tac-Toe Game</h1>
+    <label for="choice">Which one will you pick at start : </label>
+    <input type="text" pattern="[XO]+" maxlength="1" id="choice">
+
+    <div id="box">
+        <div id="one" class="mini"></div>
+        <div id="two" class="mini"></div>
+        <div id="three" class="mini"></div>
+        <div id="four" class="mini"></div>
+        <div id="five" class="mini"></div>
+        <div id="six" class="mini"></div>
+        <div id="seven" class="mini"></div>
+        <div id="eight" class="mini"></div>
+        <div id="nine" class="mini"></div>
+    </div>
+
+    <h1 id="Winner"></h1>
+
+</body>
+
+</html>

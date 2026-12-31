@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .rt{
+            
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="heading"></h1>
+    <button id="toggle">hello</button>
+    <script>
+        let btn = document.getElementById("toggle")
+        let head = document.getElementById("heading")
+
+       
+        btn.addEventListener('click',()=>{
+            document.body.classList.toggle("rt")
+            if(document.body.classList.contains("rt")){
+                localStorage.setItem("Title","Notifications:OFF")
+                localStorage.setItem("notificationsEnabled",false)
+                
+            }else{
+                localStorage.setItem("notificationsEnabled",true)
+                localStorage.setItem("Title","Notifications:ON")
+                
+            }
+            head.innerHTML = localStorage.getItem("Title")
+        })
+        head.innerHTML = localStorage.getItem("Title")
+    </script>
+</body>
+</html>

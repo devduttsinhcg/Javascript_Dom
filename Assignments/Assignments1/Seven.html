@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .body {
+            background-color: black;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="dark">Dark Mode</button>
+
+
+    <script>
+        let a = document.getElementById("dark");
+
+        a.addEventListener("click", function () {
+            document.body.classList.toggle("body");
+
+            if (document.body.classList.contains("body")) {
+                a.innerHTML = "Light Mode";
+            } else {
+                a.innerHTML = "Dark Mode";
+            }
+        });
+
+    </script>
+</body>
+
+</html>

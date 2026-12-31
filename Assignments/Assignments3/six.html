@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="number" id="siblings">
+    <button id="set">set</button>
+
+    <script>
+        let inp = document.getElementById("siblings")
+        let btn = document.getElementById("set")
+
+        btn.addEventListener("click",function(){
+            localStorage.setItem("siblings",inp.value)
+            let value = JSON.parse(localStorage.getItem("siblings"))
+            console.log(typeof(value))
+        })
+    </script>
+</body>
+</html>

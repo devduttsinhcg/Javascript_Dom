@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        localStorage.setItem("number",JSON.stringify(25))
+        localStorage.setItem("boolean",true)
+
+        let number = Number(localStorage.getItem("number"))
+        let truth = bool(localStorage.getItem("boolean"))
+
+
+
+
+
+
+
+
+
+
+localStorage.setItem("age", 25);
+localStorage.setItem("isLoggedIn", true);
+
+const storedAge = localStorage.getItem("age");
+const storedStatus = localStorage.getItem("isLoggedIn");
+
+const age = Number(storedAge);          
+const isLoggedIn = JSON.parse(storedStatus); 
+
+console.log(age, typeof age);               
+console.log(isLoggedIn, typeof isLoggedIn); 
+
+    </script>
+</body>
+</html>

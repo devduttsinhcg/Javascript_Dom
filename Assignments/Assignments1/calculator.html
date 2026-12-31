@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .calculator {
+            border: 1px solid black;
+            width: 340px;
+            height: fit-content;
+            padding: 20px;
+            padding-top: 0%;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 0 auto;
+            margin-top: 150px;
+            gap: 10px;
+            background-color: #1C1C1C;
+            border-radius: 24px;
+        }
+
+        .number {
+            border: 1px solid white;
+            width: 340px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            font-size: 80px;
+            color: black;
+            border-radius: 14px;
+            font-family: sans-serif;
+            background-color: rgb(120, 254, 254);
+        }
+
+        .num {
+            border:1px solid black;
+            height: 75px;
+            width: 75px;
+            font-size: 20px;
+            border-radius: 50%;
+        }
+
+        #zero {
+            border:1px solid black;
+            height: 75px;
+            font-size: 20px;
+            flex-basis: 47%;
+            border-radius: 24px;
+
+        }
+    </style>
+</head>
+
+<body class="body">
+    <div class="calculator">
+        <h1 class="number"></h1>
+        <button id="one" class="num">1</button>
+        <button id="two" class="num">2</button>
+        <button id="three" class="num">3</button>
+        <button id="plus" class="num" style="background-color: #FF9500;">+</button>
+        <button id="four" class="num">4</button>
+        <button id="five" class="num">5</button>
+        <button id="six" class="num">6</button>
+        <button id="minus" class="num"style="background-color: #FF9500;">-</button>
+        <button id="seven" class="num">7</button>
+        <button id="eight" class="num">8</button>
+        <button id="nine" class="num">9</button>
+        <button id="multiply" class="num"style="background-color: #FF9500;">x</button>
+        <button id="zero">0</button>
+        <button id="divide" class="num">/</button>
+        <button id="result" class="num"style="background-color: #FF9500;">=</button>
+    </div>
+
+    <script>
+
+        let a = document.getElementsByClassName("number");
+        let n = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "plus", "minus", "multiply", "divide"];
+        let x = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, "+", "-", "x", "/"];
+        let o = ["+", "-", "x", "/"];
+        let result = document.getElementById("result");
+
+        for (let i = 0; i < n.length; i++) {
+            let btn = document.getElementById(n[i]);
+            btn.addEventListener("click", function () {
+                a[0].innerHTML += x[i];
+            });
+            // btn.addEventListener("mouseover",function(){
+            //     btn.style.backgroundColor = "grey"
+            // })
+            // btn.addEventListener("mouseout",function(){
+            //     btn.style.backgroundColor = "inherit"
+            // })
+        }
+
+        result.addEventListener("click", function () {
+            let text = a[0].innerHTML;
+
+            for (const k of o) {
+                if (text.includes(k)) {
+                    let inn = text.indexOf(k);
+
+                    let num1 = Number(text.slice(0, inn));
+                    let num2 = Number(text.slice(inn + 1));
+
+                    if (k === "+") {
+                        a[0].innerHTML = num1 + num2;
+                    } else if (k === "-") {
+                        a[0].innerHTML = num1 - num2;
+                    } else if (k === "x") {
+                        a[0].innerHTML = num1 * num2;
+                    } else if (k === "/") {
+                        a[0].innerHTML = num1 / num2;
+                    }
+                
+                }
+            }
+        });
+
+    </script>
+</body>
+
+</html>
